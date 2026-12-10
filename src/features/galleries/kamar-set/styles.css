@@ -1,0 +1,19 @@
+.category-gallery--kamar {
+  --category-background: #f6f7f5;
+  --category-accent: #806349;
+}
+
+.category-gallery--kamar .gallery-card {
+  transform: perspective(1000px) translate3d(0, 34px, -45px) rotateY(-4deg);
+}
+
+.category-gallery--kamar.is-visible .gallery-card {
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateY(0);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--kamar .gallery-card,
+  .category-gallery--kamar.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}

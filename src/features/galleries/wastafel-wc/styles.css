@@ -1,0 +1,19 @@
+.category-gallery--bathroom {
+  --category-background: #f7f9f8;
+  --category-accent: #6c716a;
+}
+
+.category-gallery--bathroom .gallery-card {
+  transform: perspective(1100px) translate3d(0, -30px, -45px) rotateX(-5deg);
+}
+
+.category-gallery--bathroom.is-visible .gallery-card {
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--bathroom .gallery-card,
+  .category-gallery--bathroom.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}

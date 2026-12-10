@@ -1,0 +1,19 @@
+.category-gallery--work {
+  --category-background: #f1f3f1;
+  --category-accent: #795b41;
+}
+
+.category-gallery--work .gallery-card {
+  transform: perspective(1100px) translate3d(34px, 35px, -45px) rotateY(-5deg);
+}
+
+.category-gallery--work.is-visible .gallery-card {
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--work .gallery-card,
+  .category-gallery--work.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}

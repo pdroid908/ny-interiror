@@ -1,0 +1,27 @@
+.cloud-journey-world {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+.cloud-journey-world > div {
+  width: 100%;
+  height: 100%;
+  pointer-events: none !important;
+}
+
+.cloud-journey-world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-journey-world {
+    opacity: 0.35;
+  }
+}

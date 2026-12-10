@@ -1,0 +1,71 @@
+.cloud-transition {
+  --transition-accent: #6b4f3a;
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: clamp(170px, 24svh, 260px);
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  opacity: 0;
+  transform: perspective(1000px) translateY(24px) rotateX(-2deg);
+  transition:
+    opacity 700ms ease,
+    transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.cloud-transition--warm {
+  --transition-accent: #7a5a3f;
+}
+
+.cloud-transition--stone {
+  --transition-accent: #596568;
+}
+
+.cloud-transition.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0) rotateX(0);
+}
+
+.cloud-transition__label {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: var(--transition-accent);
+  text-align: center;
+  transform: translateY(10px);
+  transition: transform 650ms 220ms ease;
+}
+
+.cloud-transition.is-visible .cloud-transition__label {
+  transform: translateY(0);
+}
+
+.cloud-transition__label span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.cloud-transition__label strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .cloud-transition {
+    min-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-transition,
+  .cloud-transition__label {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+}

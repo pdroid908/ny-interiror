@@ -1,0 +1,19 @@
+.category-gallery--lemari {
+  --category-background: #f2f4f3;
+  --category-accent: #745a43;
+}
+
+.category-gallery--lemari .gallery-card {
+  transform: perspective(1000px) translate3d(0, 30px, -65px) scale(0.94);
+}
+
+.category-gallery--lemari.is-visible .gallery-card {
+  transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--lemari .gallery-card,
+  .category-gallery--lemari.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}

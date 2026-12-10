@@ -1,0 +1,24 @@
+.category-gallery--kitchen {
+  --category-background: #fbfcfb;
+  --category-accent: #71543d;
+}
+
+.category-gallery--kitchen .gallery-card {
+  transform: perspective(1050px) translate3d(0, 40px, -55px) rotateX(6deg);
+}
+
+.category-gallery--kitchen.is-visible .gallery-card {
+  transform: perspective(1050px) translate3d(0, 0, 0) rotateX(0);
+}
+
+.category-gallery--kitchen .gallery-card:nth-child(3n + 1) {
+  transition-delay: 40ms;
+}
+
+@media (max-width: 640px) {
+  .category-gallery--kitchen .gallery-card,
+  .category-gallery--kitchen.is-visible .gallery-card {
+    transform: translateY(0);
+    transition-delay: 0ms;
+  }
+}

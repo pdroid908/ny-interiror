@@ -1,0 +1,19 @@
+.category-gallery--stair-cabinet {
+  --category-background: #fbfbf9;
+  --category-accent: #766047;
+}
+
+.category-gallery--stair-cabinet .gallery-card {
+  transform: perspective(1100px) translate3d(0, 38px, -50px) rotateX(7deg);
+}
+
+.category-gallery--stair-cabinet.is-visible .gallery-card {
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--stair-cabinet .gallery-card,
+  .category-gallery--stair-cabinet.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}

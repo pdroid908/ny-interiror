@@ -1,0 +1,19 @@
+.category-gallery--tv-backdrop {
+  --category-background: #f5f6f4;
+  --category-accent: #6b4f3a;
+}
+
+.category-gallery--tv-backdrop .gallery-card {
+  transform: perspective(1100px) translate3d(-34px, 24px, -55px) rotateY(5deg);
+}
+
+.category-gallery--tv-backdrop.is-visible .gallery-card {
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--tv-backdrop .gallery-card,
+  .category-gallery--tv-backdrop.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}

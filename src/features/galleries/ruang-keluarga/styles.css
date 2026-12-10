@@ -1,0 +1,19 @@
+.category-gallery--living {
+  --category-background: #ffffff;
+  --category-accent: #6a5948;
+}
+
+.category-gallery--living .gallery-card {
+  transform: perspective(1100px) translate3d(36px, 24px, -55px) rotateY(-5deg);
+}
+
+.category-gallery--living.is-visible .gallery-card {
+  transform: perspective(1100px) translate3d(0, 0, 0) rotateY(0);
+}
+
+@media (max-width: 640px) {
+  .category-gallery--living .gallery-card,
+  .category-gallery--living.is-visible .gallery-card {
+    transform: translateY(0);
+  }
+}
