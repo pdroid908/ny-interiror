@@ -177,7 +177,8 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero-button {
@@ -185,9 +186,12 @@
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 16px;
   min-height: 48px;
   padding-inline: 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   font-size: 11px;
   text-decoration: none;
   cursor: pointer;
@@ -205,6 +209,7 @@
 }
 
 .hero-button--light {
+  border-color: #f5f1e8;
   background: #f5f1e8;
   color: #252525;
 }
@@ -243,10 +248,29 @@
 .hero-section__secondary {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  padding-inline: 20px;
+  border: 1px solid rgb(255 255 255 / 62%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 9%);
   color: white;
   font-size: 11px;
   text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 240ms ease;
+}
+
+.hero-section__secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgb(255 255 255 / 82%);
+  background: rgb(255 255 255 / 18%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 18%);
 }
 
 .hero-section__secondary span {
@@ -255,7 +279,7 @@
 }
 
 .hero-section__secondary:hover span {
-  transform: translateY(3px);
+  transform: translate(2px, -2px);
 }
 
 .hero-section__foot {
@@ -265,30 +289,69 @@
   left: max(32px, calc((100% - 1320px) / 2));
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   color: rgb(255 255 255 / 75%);
   font-size: 9px;
   letter-spacing: 0.14em;
 }
 
-.hero-section__foot a {
+.hero-section__scroll-hint {
   display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 50%;
-  color: white;
-  font-size: 16px;
-  text-decoration: none;
+  justify-items: center;
+  gap: 5px;
+  margin: 0;
+  color: rgb(255 255 255 / 56%);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  text-align: center;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 38%);
   transition:
-    background-color 180ms ease,
-    color 180ms ease;
+    opacity 420ms ease,
+    transform 420ms ease,
+    visibility 0s linear 420ms;
 }
 
-.hero-section__foot a:hover {
-  background: white;
-  color: #252525;
+.hero-section.is-visible .hero-section__scroll-hint {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 5300ms, 5300ms, 5300ms;
+}
+
+.hero-section.has-scrolled .hero-section__scroll-hint {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition-delay: 0ms, 0ms, 420ms;
+}
+
+.hero-section__scroll-cue {
+  display: grid;
+  justify-items: center;
+  animation: scroll-hint-bob 2.2s ease-in-out infinite;
+}
+
+.hero-section__scroll-cue span {
+  display: block;
+  width: 16px;
+  height: 6px;
+  background: rgb(255 255 255 / 52%);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 18%, 50% 100%, 0 18%);
+}
+
+.hero-section__scroll-cue span + span {
+  margin-top: -2px;
+  opacity: 0.3;
+}
+
+@keyframes scroll-hint-bob {
+  50% {
+    transform: translateY(3px);
+  }
 }
 
 .hero-section__actions a:focus-visible {
@@ -420,14 +483,11 @@
 
   .hero-section__foot {
     right: 18px;
-    bottom: 14px;
+    bottom: 10px;
     left: 18px;
     justify-content: center;
   }
 
-  .hero-section__foot > span {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -444,7 +504,8 @@
   .hero-section__eyebrow,
   .hero-section h1,
   .hero-section__description,
-  .hero-section__actions a {
+  .hero-section__actions a,
+  .hero-section__scroll-hint {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -453,9 +514,28 @@
   }
 
   .hero-button,
-  .hero-section__secondary span,
-  .hero-section__foot a {
+  .hero-section__secondary span {
     transition: none;
+  }
+
+  .hero-section__scroll-hint {
+    transition: none;
+  }
+
+  .hero-section.is-visible .hero-section__scroll-hint {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-section.has-scrolled .hero-section__scroll-hint {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .hero-section__scroll-cue {
+    animation: none;
   }
 
   .hero-button:hover {

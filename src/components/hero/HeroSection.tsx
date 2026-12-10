@@ -4,13 +4,14 @@ import "./HeroSection.css";
 import { whatsappUrl } from "../../config/contact";
 
 const heroImage =
-  "/backdrop-tv/260396aa-e98b-407a-93df-c74570bfadc0.jpg";
+  "/backdrop-tv/260396aa-e98b-407a-93df-c74570bfadc0.webp";
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
+  const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -30,10 +31,28 @@ export default function HeroSection() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    let hasHiddenHint = false;
+    const hideHintAfterScroll = () => {
+      if (window.scrollY <= 24 || hasHiddenHint) return;
+      hasHiddenHint = true;
+      setHasScrolled(true);
+    };
+
+    window.addEventListener("scroll", hideHintAfterScroll, { passive: true });
+    hideHintAfterScroll();
+
+    return () => {
+      window.removeEventListener("scroll", hideHintAfterScroll);
+    };
+  }, []);
+
   return (
     <section
       ref={heroRef}
-      className={`hero-section${isVisible ? " is-visible" : ""}`}
+      className={`hero-section${isVisible ? " is-visible" : ""}${
+        hasScrolled ? " has-scrolled" : ""
+      }`}
       aria-labelledby="hero-title"
     >
       <img
@@ -76,14 +95,22 @@ export default function HeroSection() {
             href={whatsappUrl}
             aria-label="Mulai diskusi melalui WhatsApp"
           >
-            Mulai konsultasi gratis via WhatsApp <span aria-hidden="true">↗</span>
+            Mulai konsultasi via WhatsApp <span aria-hidden="true">↗</span>
+          </a>
+          <a className="hero-section__secondary" href="/about">
+            Tentang kami <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
 
       <div className="hero-section__foot">
-        <span>NY INTERIOR · CUSTOM FURNITURE</span>
-        <span>RUANG YANG DIRANCANG PERSONAL</span>
+        <p className="hero-section__scroll-hint">
+          <span>Scroll untuk melihat karya nyata kami</span>
+          <span className="hero-section__scroll-cue" aria-hidden="true">
+            <span />
+            <span />
+          </span>
+        </p>
       </div>
     </section>
   );
