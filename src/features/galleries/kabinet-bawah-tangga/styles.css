@@ -1,6 +1,6 @@
 .category-gallery--stair-cabinet {
-  --category-background: #fbfbf9;
-  --category-accent: #766047;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--stair-cabinet .gallery-card {

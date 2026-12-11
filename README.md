@@ -1,16 +1,16 @@
-# Interior 3D Portfolio
+# Interior Portfolio
 
-Landing page portofolio interior yang menampilkan foto proyek berdasarkan kategori, momen pengerjaan, dan ajakan untuk mulai berdiskusi. Pengalaman utama dirancang seperti perjalanan visual: pengunjung mulai dari langit berawan, lalu masuk ke galeri interior saat menggulir halaman.
+Landing page portofolio interior yang menampilkan foto proyek berdasarkan kategori, momen pengerjaan, dan ajakan untuk mulai berdiskusi. Latar belakang memakai gradasi CSS bernuansa putih tulang dan taupe; foto interior tetap menjadi fokus.
 
-> **Status:** Home, hero, galeri per kategori, CTA WhatsApp, dan perjalanan scroll melalui dunia awan 3D sudah terpasang. Homepage memakai dunia awan dari `CharacterViewer` sebagai satu Canvas bersama; preview mandirinya tersedia di `/c`.
+> **Status:** Home, hero, galeri per kategori, CTA WhatsApp, dan latar gradasi CSS sudah terpasang. Preview latar tersedia di `/bg`.
 
 ## Tujuan dan pengalaman
 
 - Menampilkan foto proyek dalam galeri horizontal per kategori: kitchen set, kamar set, ruang keluarga, backdrop TV, lemari, kabinet bawah tangga, wastafel/WC, dan momen pengerjaan.
 - Menampilkan dokumentasi proses pemasangan sebagai bagian “Momen Pengerjaan”.
 - Mengarahkan pengunjung ke CTA WhatsApp **“Mulai Diskusi”** atau **“Mari diskusi di WhatsApp”**.
-- Mengawali perjalanan dari hero, lalu menggerakkan viewport menembus awan saat scroll dan berhenti di tiap galeri kategori.
-- Menjaga foto sebagai konten utama; foto tetap berupa galeri 2D, dengan dunia awan 3D sebagai latar dan transisi antarview.
+- Menjaga foto sebagai konten utama; latar gradasi CSS berada di belakang konten dan mengikuti ukuran viewport.
+- Menyediakan transisi CSS yang ringan dan menghormati preferensi reduced motion.
 
 ## Arah visual dan warna
 
@@ -25,18 +25,14 @@ Gunakan tema terang agar foto interior tetap menjadi fokus, dengan aksen kayu da
 | Muted gold | `#B99A70` | Aksen kecil, garis, dan indikator |
 | Mist blue | `#DCE7EA` | Langit/awan pada bagian pembuka |
 
-Sebagai panduan, gunakan kira-kira **70% warna terang, 20% sand/kayu, dan 10% aksen gelap atau emas**. Warna langit berawan pada hero bertransisi menuju ivory dan walnut saat cerita visual masuk ke bagian interior.
+Sebagai panduan, gunakan kira-kira **70% warna terang, 20% sand/kayu, dan 10% aksen gelap atau emas**. Gradasi latar menggunakan putih tulang di bagian tengah dan taupe yang lebih gelap di tepi atas serta bawah.
 
-## Arah Three.js dan transisi
+## Latar dan transisi
 
-Three.js melalui React Three Fiber menampilkan dunia awan 3D dari `src/CharacterViewer.tsx`. Di homepage, satu Canvas bersama mengikuti posisi galeri dan menggerakkan kamera di antara titik berhenti kategori. Paket `three`, `@react-three/fiber`, dan `@react-three/drei` sudah ada di dependensi proyek.
-
-- Homepage hanya memakai awan 3D dari `CharacterViewer`; jangan menambahkan Canvas atau awan CSS terpisah di tiap galeri/transisi.
-- `CloudJourneyScene` mengukur posisi galeri dan menggerakkan kamera melalui dunia awan saat pengunjung scroll. Kamera berhenti di setiap kategori.
-- `ScrollCloudScene` menyediakan foto dan pengantar setelah hero; `CloudTransition` memberi label kategori berikutnya. Keduanya menampilkan dunia awan bersama di belakangnya.
-- Latar galeri sedikit transparan agar dunia awan tetap terlihat tanpa mengurangi keterbacaan foto dan teks.
+- `Bg.tsx` dan `Bg.css` menyediakan latar gradasi CSS tanpa Canvas atau dependensi 3D. Komponen ini digunakan di Home dan About; route `/bg` disediakan untuk preview.
+- `ScrollCloudScene` menyediakan foto dan pengantar setelah hero; `CloudTransition` memberi label kategori berikutnya.
+- Latar halaman tetap di belakang konten agar foto dan teks mudah dibaca.
 - Kartu foto memakai transformasi perspektif CSS saat bagian masuk viewport. Galeri horizontal mendukung scroll sentuh dan tombol geser.
-- Foto tetap 2D. Adegan model interior yang dapat dijelajahi bisa ditambahkan sebagai tahap terpisah.
 - Gunakan CSS responsif untuk layar kecil dan hormati `prefers-reduced-motion` pada transisi CSS.
 - CTA WhatsApp menggunakan nomor bisnis dari `src/config/contact.ts`.
 
@@ -47,15 +43,15 @@ Setiap folder kategori memiliki TSX dan CSS sendiri untuk data foto serta karakt
 ```text
 src/
   App.tsx
-  CharacterViewer.tsx              # Dunia awan 3D dan preview mandiri di /c
+  Bg.tsx                           # Latar gradasi CSS
+  Bg.css
   config/
     contact.ts                    # Nomor dan pesan awal WhatsApp
   pages/
-    Home.tsx                      # Menyusun hero, dunia awan, galeri, dan footer
+    Home.tsx                      # Menyusun hero, latar, galeri, dan footer
     Home.css
   components/
     atmosphere/
-      CloudJourneyScene.tsx       # Canvas bersama dan kamera yang mengikuti scroll
       ScrollCloudScene.tsx        # Foto pengantar setelah hero
       CloudTransition.tsx         # Penanda kategori berikutnya
     gallery/
@@ -80,8 +76,8 @@ src/
 
 - `Home.tsx` menyusun urutan; tiap `features/galleries/<kategori>/index.tsx` menentukan judul dan daftar foto.
 - CSS kategori mengatur aksen dan gerakan masuk yang berbeda. Perubahan galeri bersama ada di `CategoryGallery.css`.
-- `CloudJourneyScene.tsx` menggunakan `CloudWorld` dari `CharacterViewer.tsx`; homepage hanya membuat satu Canvas awan.
-- `ScrollCloudScene` dan `CloudTransition` tidak membuat awan sendiri, sehingga transisi tetap konsisten dengan dunia 3D yang sama.
+- `Bg.tsx` adalah satu-satunya latar global; halaman menggunakannya sebagai lapisan di belakang konten.
+- `ScrollCloudScene` dan `CloudTransition` menggunakan CSS dan tidak membuat adegan 3D.
 - Semua gambar tetap berada di folder kategori `public/`; `sampel-harga` tidak ditampilkan sebagai galeri interior.
 - CTA WhatsApp mengambil nomor dan teks awal dari `src/config/contact.ts`.
 
@@ -103,8 +99,7 @@ Pilih foto hasil jadi sebagai sorotan kategori, dan gunakan `saat-kerja` untuk m
 ## Teknologi
 
 - React + TypeScript + Vite
-- Three.js melalui React Three Fiber dan Drei
-- CSS untuk gaya, layout, dan transisi antarelemen
+- CSS untuk latar, gaya, layout, dan transisi antarelemen
 
 ## Menjalankan proyek
 

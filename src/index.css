@@ -1,5 +1,23 @@
 @import "tailwindcss";
 
+:root {
+  --font-display: "DM Serif Display", Georgia, serif;
+  --color-background: #f5f1e8;
+  --color-surface: #fbf8f1;
+  --color-surface-muted: #e9e9e1;
+  --color-secondary: #514033;
+  --color-olive: #6f7765;
+  --color-olive-deep: #545c49;
+  --color-accent: #b86f50;
+  --color-accent-strong: #96553c;
+  --color-accent-hover: #84462f;
+  --color-accent-light: #d29a80;
+  --color-text: #352c25;
+  --color-text-muted: #6d6258;
+  --color-on-secondary: #f5f1e8;
+  --color-border: rgb(62 52 44 / 16%);
+}
+
 html,
 body,
 #root {
@@ -17,6 +35,9 @@ body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
 
 #root {

@@ -1,6 +1,6 @@
 .category-gallery--tv-backdrop {
-  --category-background: #f5f6f4;
-  --category-accent: #6b4f3a;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--tv-backdrop .gallery-card {

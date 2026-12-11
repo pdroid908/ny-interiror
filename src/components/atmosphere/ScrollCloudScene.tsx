@@ -4,13 +4,13 @@ import "./ScrollCloudScene.css";
 const categories = [
   {
     id: "kitchen-set",
-    title: "Kitchen Set",
+    title: "Set Dapur",
     image: "/kitchen-set/4a5e0b28-4c64-45c8-9612-5d6d0b36cd0c.webp",
-    alt: "Kitchen set custom dengan countertop marmer",
+    alt: "Set dapur dengan permukaan meja marmer",
   },
   {
     id: "kamar-set",
-    title: "Kamar Set",
+    title: "Set Kamar",
     image: "/kamarset/5c086ddd-2d0f-46b6-97dc-576f066a90f8.webp",
     alt: "Tempat tidur custom dengan headboard",
   },
@@ -28,7 +28,7 @@ const categories = [
   },
   {
     id: "kabinet-bawah-tangga",
-    title: "Kabinet Tangga",
+    title: "Kabinet Bawah Tangga",
     image: "/kabinet-bawahtangga-area/067bd688-a7c8-4f1c-b066-8013e8a086e0.webp",
     alt: "Kabinet penyimpanan di bawah tangga",
   },
@@ -96,7 +96,7 @@ export default function ScrollCloudScene() {
         spreadTimerRef.current = window.setTimeout(() => {
           setAnimationStage("spread");
           spreadTimerRef.current = null;
-        }, 2000);
+        }, 800);
       },
       { threshold: 0.12 },
     );
@@ -118,11 +118,11 @@ export default function ScrollCloudScene() {
     >
       <header className="scroll-cloud-scene__heading">
         <p>JELAJAHI KARYA KAMI</p>
-        <h2 id="scroll-cloud-title">Ruang mana yang ingin kamu lihat?</h2>
+        <h2 id="scroll-cloud-title">Galeri mana yang ingin anda lihat?</h2>
         <span>Pilih foto untuk langsung menuju koleksi kategorinya.</span>
         <small className="scroll-cloud-scene__proof">
-          Semua foto di galeri ini adalah dokumentasi asli hasil pengerjaan kami
-          di lapangan.
+          Semua foto di galeri ini adalah{" "}
+          <strong>dokumentasi asli</strong> hasil pengerjaan kami di lapangan.
         </small>
       </header>
 

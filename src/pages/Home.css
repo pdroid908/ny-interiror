@@ -1,17 +1,16 @@
 .home-page {
-  --color-ivory: #fbfcfb;
-  --color-sand: #e7eae7;
-  --color-walnut: #6b4f3a;
-  --color-charcoal: #1d2223;
-  --color-muted: #454b4d;
+  --color-ivory: var(--color-background);
+  --color-sand: var(--color-surface-muted);
+  --color-walnut: var(--color-accent);
+  --color-charcoal: var(--color-text);
+  --color-muted: var(--color-text-muted);
 
   position: relative;
   min-height: 100vh;
   overflow-x: clip;
   isolation: isolate;
-  background: var(--color-ivory);
+  background: transparent;
   color: var(--color-charcoal);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 .home-page__content {
@@ -43,7 +42,7 @@
 }
 
 .brand__name strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -60,9 +59,9 @@
   z-index: 1;
   padding: 56px max(24px, calc((100% - 1320px) / 2)) 18px;
   background:
-    radial-gradient(ellipse at 82% 0%, rgb(107 79 58 / 28%), transparent 42%),
-    #202525;
-  color: #f7f5f0;
+    radial-gradient(ellipse at 82% 0%, rgb(184 111 80 / 18%), transparent 42%),
+    var(--color-secondary);
+  color: var(--color-on-secondary);
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -87,23 +86,23 @@
 .brand--footer .brand__logo {
   width: 48px;
   height: 48px;
-  background: #fbfcfb;
+  background: var(--color-surface);
   mix-blend-mode: normal;
 }
 
 .brand--footer .brand__name strong {
-  color: #fbfcfb;
+  color: var(--color-on-secondary);
 }
 
 .brand--footer .brand__name small {
-  color: #c4cbc7;
+  color: rgb(245 241 232 / 72%);
   letter-spacing: 0.03em;
 }
 
 .site-footer__intro > p,
 .site-footer__contacts > p {
   margin: 0;
-  color: #c4cbc7;
+  color: rgb(245 241 232 / 72%);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -119,10 +118,10 @@
   align-items: center;
   gap: 10px;
   padding: 0 16px;
-  border: 1px solid rgb(239 220 198 / 40%);
+  border: 1px solid var(--color-accent-strong);
   border-radius: 999px;
-  background: rgb(255 255 255 / 5%);
-  color: #fbf5ed;
+  background: var(--color-accent-strong);
+  color: var(--color-on-secondary);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -134,14 +133,14 @@
 
 .footer-cta:hover {
   transform: translateY(-2px);
-  border-color: #e5c4a4;
-  background: rgb(229 196 164 / 14%);
+  border-color: var(--color-accent-light);
+  background: var(--color-accent-hover);
 }
 
 .site-footer__contacts h2 {
   margin: 0 0 8px;
-  color: #fbfcfb;
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-on-secondary);
+  font-family: var(--font-display);
   font-size: clamp(21px, 2.4vw, 27px);
   font-weight: 400;
 }
@@ -162,10 +161,10 @@
   align-items: center;
   column-gap: 10px;
   padding: 12px;
-  border: 1px solid rgb(255 255 255 / 12%);
+  border: 1px solid rgb(111 119 101 / 62%);
   border-radius: 12px;
-  background: rgb(255 255 255 / 4%);
-  color: #f7f5f0;
+  background: rgb(111 119 101 / 24%);
+  color: var(--color-on-secondary);
   text-decoration: none;
   transition:
     transform 180ms ease,
@@ -175,15 +174,15 @@
 
 .footer-link:hover {
   transform: translateY(-2px);
-  border-color: rgb(229 196 164 / 55%);
-  background: rgb(255 255 255 / 8%);
+  border-color: var(--color-accent-light);
+  background: rgb(111 119 101 / 36%);
 }
 
 .footer-link svg {
   width: 20px;
   height: 20px;
   grid-row: span 2;
-  color: #e5c4a4;
+  color: var(--color-accent-light);
   stroke-width: 1.8;
 }
 
@@ -195,7 +194,7 @@
 .footer-link small {
   overflow-wrap: anywhere;
   margin-top: 4px;
-  color: #c4cbc7;
+  color: rgb(245 241 232 / 72%);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -208,8 +207,8 @@
   gap: 16px;
   margin: 0 auto;
   padding-top: 16px;
-  border-top: 1px solid rgb(255 255 255 / 14%);
-  color: #c4cbc7;
+  border-top: 1px solid rgb(245 241 232 / 16%);
+  color: rgb(245 241 232 / 72%);
   font-size: 11px;
 }
 
@@ -220,7 +219,7 @@
 }
 
 .site-footer__bottom a:hover {
-  color: #f7f5f0;
+  color: var(--color-on-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -238,7 +237,7 @@
 }
 
 .site-footer a:focus-visible {
-  outline-color: #e5c4a4;
+  outline-color: var(--color-accent-light);
 }
 
 @media (max-width: 760px) {

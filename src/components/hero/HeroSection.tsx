@@ -11,7 +11,6 @@ export default function HeroSection() {
   const [isVisible, setIsVisible] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
-  const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -31,28 +30,10 @@ export default function HeroSection() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    let hasHiddenHint = false;
-    const hideHintAfterScroll = () => {
-      if (window.scrollY <= 24 || hasHiddenHint) return;
-      hasHiddenHint = true;
-      setHasScrolled(true);
-    };
-
-    window.addEventListener("scroll", hideHintAfterScroll, { passive: true });
-    hideHintAfterScroll();
-
-    return () => {
-      window.removeEventListener("scroll", hideHintAfterScroll);
-    };
-  }, []);
-
   return (
     <section
       ref={heroRef}
-      className={`hero-section${isVisible ? " is-visible" : ""}${
-        hasScrolled ? " has-scrolled" : ""
-      }`}
+      className={`hero-section${isVisible ? " is-visible" : ""}`}
       aria-labelledby="hero-title"
     >
       <img
@@ -71,31 +52,33 @@ export default function HeroSection() {
         <img className="hero-section__brand-logo" src={logo} alt="" />
         <span className="hero-section__brand-name">
           <strong>NY INTERIOR</strong>
-          <small>Custom interior & furniture</small>
+          <small>
+            Custom interior & furniture <span />
+            YOGYAKARTA
+          </small>
         </span>
       </a>
 
       <div className="hero-section__content">
-        <p className="hero-section__eyebrow">
-          INTERIOR & FURNITUR CUSTOM <span />
-          DIRANCANG UNTUK KESEHARIAN
-        </p>
         <h1 id="hero-title">
-          Ruang yang terasa
+          Jasa Desain
           <br />
-          <em>seperti milikmu.</em>
+          <em>Interior & Eksterior.</em>
         </h1>
         <p className="hero-section__description">
-          Kami membantu mewujudkan interior yang hangat, fungsional, dan
-          dirancang mengikuti cara kamu hidup.
+          Kami merancang dan mengerjakan interior sesuai kebutuhan ruang,
+          dengan proses transparan dan hasil yang rapi.
         </p>
         <div className="hero-section__actions">
           <a
             className="hero-button hero-button--light"
             href={whatsappUrl}
-            aria-label="Mulai diskusi melalui WhatsApp"
+            aria-label="Mulai konsultasi gratis melalui WhatsApp"
           >
             Mulai konsultasi via WhatsApp <span aria-hidden="true">↗</span>
+            <span className="hero-button__badge" aria-hidden="true">
+              FREE
+            </span>
           </a>
           <a className="hero-section__secondary" href="/about">
             Tentang kami <span aria-hidden="true">↗</span>
@@ -103,14 +86,47 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-section__foot">
-        <p className="hero-section__scroll-hint">
-          <span>Scroll untuk melihat karya nyata kami</span>
-          <span className="hero-section__scroll-cue" aria-hidden="true">
-            <span />
-            <span />
-          </span>
-        </p>
+      <div
+        className="hero-section__experience"
+        aria-label="Pengalaman pengerjaan NY Interior"
+      >
+        <p>Pernah dipercaya untuk</p>
+        <div className="hero-section__experience-viewport">
+          <div className="hero-section__experience-grid">
+            <span>
+              <strong>Hunian</strong>
+              <small>Custom interior</small>
+            </span>
+            <span>
+              <strong>Hotel</strong>
+              <small>Interior &amp; kamar</small>
+            </span>
+            <span>
+              <strong>Kantor Gubernur</strong>
+              <small>Daerah Istimewa Yogyakarta</small>
+            </span>
+            <span>
+              <strong>JEC Jogja</strong>
+              <small>Expo &amp; ruang komersial</small>
+            </span>
+            <span aria-hidden="true">
+              <strong>Hunian</strong>
+              <small>Custom interior</small>
+            </span>
+            <span aria-hidden="true">
+              <strong>Hotel</strong>
+              <small>Interior &amp; kamar</small>
+            </span>
+            <span aria-hidden="true">
+              <strong>Kantor Gubernur</strong>
+              <small>Daerah Istimewa Yogyakarta</small>
+            </span>
+            <span aria-hidden="true">
+              <strong>JEC Jogja</strong>
+              <small>Expo &amp; ruang komersial</small>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

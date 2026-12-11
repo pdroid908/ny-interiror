@@ -1,0 +1,100 @@
+.interior-bg-preview {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse 90% 50% at 50% 0%,
+      rgb(111 119 101 / 12%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 100% 45%,
+      rgb(233 233 225 / 44%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 50% 60% at 0% 65%,
+      rgb(111 119 101 / 8%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 100% 40% at 50% 100%,
+      rgb(184 111 80 / 8%),
+      transparent 100%
+    ),
+    linear-gradient(180deg, var(--color-background), var(--color-surface));
+}
+
+.interior-bg-preview::before,
+.interior-bg-preview::after {
+  position: absolute;
+  inset: -14%;
+  pointer-events: none;
+  content: "";
+  will-change: transform;
+}
+
+.interior-bg-preview::before {
+  background:
+    radial-gradient(
+      ellipse 40% 36% at 23% 38%,
+      rgb(111 119 101 / 10%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 42% 42% at 75% 62%,
+      rgb(255 255 255 / 54%),
+      transparent 100%
+    );
+  animation: interior-bg-drift 19s ease-in-out infinite alternate;
+}
+
+.interior-bg-preview::after {
+  background:
+    radial-gradient(
+      ellipse 38% 30% at 72% 25%,
+      rgb(184 111 80 / 8%),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 50% 34% at 30% 78%,
+      rgb(255 255 255 / 42%),
+      transparent 100%
+    );
+  animation: interior-bg-light-shift 28s ease-in-out infinite alternate;
+}
+
+@keyframes interior-bg-drift {
+  from {
+    transform: translate3d(-3.2%, -2.4%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(3.2%, 2.4%, 0) scale(1.07);
+  }
+}
+
+@keyframes interior-bg-light-shift {
+  from {
+    transform: translate3d(2.8%, -2.4%, 0) scale(1.05);
+  }
+
+  to {
+    transform: translate3d(-2.8%, 2.4%, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior-bg-preview::before,
+  .interior-bg-preview::after {
+    animation: none;
+  }
+}

@@ -3,6 +3,10 @@
     {
       "source": "/about",
       "destination": "/index.html"
+    },
+    {
+      "source": "/bg",
+      "destination": "/index.html"
     }
   ],
   "headers": [

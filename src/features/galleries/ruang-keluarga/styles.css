@@ -1,6 +1,6 @@
 .category-gallery--living {
-  --category-background: #ffffff;
-  --category-accent: #6a5948;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--living .gallery-card {

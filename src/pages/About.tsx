@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import logo from "../assets/logo.jpg";
-import CloudJourneyScene from "../components/atmosphere/CloudJourneyScene";
 import { whatsappUrl } from "../config/contact";
+import Bg from "../Bg";
 import "./About.css";
 
 const mapUrl =
@@ -19,7 +19,7 @@ export default function About() {
 
   return (
     <div className="home-page about-page" id="home">
-      <CloudJourneyScene />
+      <Bg />
       <div className="home-page__content about-page__content">
         <header className="about-page__topbar">
           <a className="about-page__brand" href="/" aria-label="NY Interior">

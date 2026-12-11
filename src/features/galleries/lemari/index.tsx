@@ -19,8 +19,8 @@ export default function LemariGallery() {
     <CategoryGallery
       id="lemari"
       number="04"
-      title=""
-      description="Solusi penyimpanan yang memaksimalkan ruang tanpa mengabaikan karakter desain."
+      title="Lemari Custom"
+      description="Lemari custom mengikuti ukuran ruang dan barang yang perlu disimpan. Pembagian dalamnya dibicarakan sejak awal, supaya hasilnya rapi dan benar-benar terpakai."
       photos={photos}
       className="category-gallery--lemari"
     />

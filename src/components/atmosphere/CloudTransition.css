@@ -1,5 +1,5 @@
 .cloud-transition {
-  --transition-accent: #6b4f3a;
+  --transition-accent: var(--color-accent-strong);
 
   position: relative;
   z-index: 1;
@@ -17,11 +17,11 @@
 }
 
 .cloud-transition--warm {
-  --transition-accent: #7a5a3f;
+  --transition-accent: var(--color-accent-strong);
 }
 
 .cloud-transition--stone {
-  --transition-accent: #596568;
+  --transition-accent: var(--color-olive-deep);
 }
 
 .cloud-transition.is-visible {
@@ -49,7 +49,7 @@
 }
 
 .cloud-transition__label strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(22px, 3vw, 32px);
   font-weight: 400;
 }

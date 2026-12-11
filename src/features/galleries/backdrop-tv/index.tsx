@@ -16,8 +16,8 @@ export default function TvBackdropGallery() {
     <CategoryGallery
       id="backdrop-tv"
       number="06"
-      title=""
-      description="Dinding fokus dengan perpaduan panel, pencahayaan, dan tempat penyimpanan."
+      title="Backdrop TV"
+      description="Backdrop TV kami rancang selaras dengan interior rumah, dengan panel dan kabinet sesuai kebutuhan. Pengerjaannya rapi, bukan sekadar mengejar tampilan."
       photos={photos}
       className="category-gallery--tv-backdrop"
     />

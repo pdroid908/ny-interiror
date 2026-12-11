@@ -15,8 +15,8 @@ export default function WorkMomentsGallery() {
     <CategoryGallery
       id="momen-pengerjaan"
       number="08"
-      title=""
-      description="Dokumentasi proses di lapangan, dari persiapan hingga detail interior terpasang."
+      title="Proses Pengerjaan"
+      description="Foto ini menunjukkan proses kerja kami di lokasi, bukan hanya hasil akhirnya. Kamu bisa melihat langsung kerapian pemasangan dan detail yang kami kerjakan."
       photos={photos}
       className="category-gallery--work"
     />

@@ -123,11 +123,7 @@ export default function CategoryGallery({
                   alt={`${title}, foto ${index + 1} dari ${photos.length}`}
                 />
                 <figcaption>
-                  <span>{title}</span>
-                  <span>
-                    {String(index + 1).padStart(2, "0")} /{" "}
-                    {String(photos.length).padStart(2, "0")}
-                  </span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                 </figcaption>
               </div>
             </figure>

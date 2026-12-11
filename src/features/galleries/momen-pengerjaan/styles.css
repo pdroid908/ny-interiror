@@ -1,6 +1,6 @@
 .category-gallery--work {
-  --category-background: #f1f3f1;
-  --category-accent: #795b41;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--work .gallery-card {

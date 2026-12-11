@@ -24,8 +24,8 @@ export default function KamarSetGallery() {
     <CategoryGallery
       id="kamar-set"
       number="02"
-      title=""
-      description="Furnitur kamar yang memadukan penyimpanan, fungsi, dan suasana istirahat yang nyaman."
+      title="Set Kamar"
+      description="Kami sesuaikan set kamar dengan ukuran ruang dan kebutuhanmu. Penyimpanan tertata, desain modern, dan kamar tetap nyaman untuk beristirahat."
       photos={photos}
       className="category-gallery--kamar"
     />

@@ -24,7 +24,7 @@
 
 .about-page__brand {
   gap: 11px;
-  color: #252a29;
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -42,20 +42,20 @@
 }
 
 .about-page__brand strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.15em;
 }
 
 .about-page__brand small {
-  color: #59615e;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
 .about-page__home-link {
   gap: 8px;
-  color: #39413e;
+  color: var(--color-secondary);
   font-size: 12px;
   text-decoration: none;
   transition:
@@ -64,7 +64,7 @@
 }
 
 .about-page__home-link:hover {
-  color: #76563e;
+  color: var(--color-accent-strong);
   transform: translateX(-3px);
 }
 
@@ -75,9 +75,9 @@
 
 .about-page__intro,
 .about-page__card {
-  border: 1px solid rgb(255 255 255 / 72%);
-  background: rgb(249 251 249 / 78%);
-  box-shadow: 0 24px 70px rgb(34 51 58 / 9%);
+  border: 1px solid rgb(201 171 124 / 28%);
+  background: rgb(251 248 241 / 88%);
+  box-shadow: 0 24px 70px rgb(62 52 44 / 9%);
   backdrop-filter: blur(16px);
 }
 
@@ -96,7 +96,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 18px;
-  color: #76563e;
+  color: var(--color-accent-strong);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.19em;
@@ -105,13 +105,13 @@
 .about-page__eyebrow span {
   width: 24px;
   height: 1px;
-  background: #ad967d;
+  background: var(--color-accent-light);
 }
 
 .about-page__intro h1 {
   margin: 0;
-  color: #202625;
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-text);
+  font-family: var(--font-display);
   font-size: clamp(42px, 6.7vw, 82px);
   font-weight: 400;
   letter-spacing: -0.06em;
@@ -119,14 +119,14 @@
 }
 
 .about-page__intro h1 em {
-  color: #76563e;
+  color: var(--color-accent);
   font-weight: 400;
 }
 
 .about-page__lead,
 .about-page__description,
 .about-page__card > p:not(.about-page__eyebrow) {
-  color: #46504d;
+  color: var(--color-text-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -171,28 +171,28 @@
 
 .about-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgb(30 38 36 / 13%);
+  box-shadow: 0 8px 20px rgb(62 52 44 / 13%);
 }
 
 .about-button--primary {
-  border-color: #6b4f3a;
-  background: #6b4f3a;
-  color: #fff;
+  border-color: var(--color-accent-strong);
+  background: var(--color-accent-strong);
+  color: var(--color-on-secondary);
 }
 
 .about-button--primary:hover {
-  border-color: #533c2c;
-  background: #533c2c;
+  border-color: var(--color-accent-hover);
+  background: var(--color-accent-hover);
 }
 
 .about-button--secondary {
-  border-color: rgb(56 69 65 / 28%);
+  border-color: rgb(62 52 44 / 28%);
   background: rgb(255 255 255 / 45%);
-  color: #303936;
+  color: var(--color-text);
 }
 
 .about-button--secondary:hover {
-  border-color: #6b4f3a;
+  border-color: var(--color-accent);
   background: rgb(255 255 255 / 86%);
 }
 
@@ -202,16 +202,16 @@
   align-content: end;
   min-height: 210px;
   padding: 24px;
-  border: 1px solid rgb(107 79 58 / 16%);
+  border: 1px solid rgb(184 111 80 / 20%);
   border-radius: 24px;
   background:
-    radial-gradient(circle at 80% 10%, rgb(255 255 255 / 80%), transparent 48%),
-    rgb(229 238 235 / 68%);
+    radial-gradient(circle at 80% 10%, rgb(255 255 255 / 72%), transparent 48%),
+    var(--color-surface-muted);
 }
 
 .about-page__signature-mark {
-  color: rgb(107 79 58 / 82%);
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-accent);
+  font-family: var(--font-display);
   font-size: clamp(66px, 8vw, 96px);
   letter-spacing: -0.1em;
   line-height: 0.9;
@@ -219,13 +219,13 @@
 
 .about-page__signature p {
   margin: 24px 0 5px;
-  color: #303936;
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-text);
+  font-family: var(--font-display);
   font-size: 20px;
 }
 
 .about-page__signature small {
-  color: #59615e;
+  color: var(--color-text-muted);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -256,8 +256,8 @@
 
 .about-page__card h2 {
   margin: 0;
-  color: #202625;
-  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-text);
+  font-family: var(--font-display);
   font-size: clamp(23px, 3vw, 34px);
   font-weight: 400;
   letter-spacing: -0.035em;
@@ -280,10 +280,10 @@
 
 .about-page__specialties li {
   padding: 8px 12px;
-  border: 1px solid rgb(107 79 58 / 16%);
+  border: 1px solid rgb(111 119 101 / 28%);
   border-radius: 999px;
-  background: rgb(255 255 255 / 52%);
-  color: #4a514f;
+  background: rgb(111 119 101 / 10%);
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
@@ -292,7 +292,7 @@
   align-items: center;
   gap: 10px;
   margin-top: 18px;
-  color: #6b4f3a;
+  color: var(--color-accent-strong);
   font-size: 12px;
   font-weight: 600;
   text-decoration: none;
@@ -313,8 +313,8 @@
   gap: 16px;
   margin: 0 auto;
   padding-top: 14px;
-  border-top: 1px solid rgb(59 73 70 / 16%);
-  color: #59615e;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
   font-size: 10px;
   animation: about-arrive 750ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms both;
 }
@@ -326,11 +326,11 @@
 
 .about-page__footer a:hover,
 .about-page__home-link:hover {
-  color: #76563e;
+  color: var(--color-accent-strong);
 }
 
 .about-page a:focus-visible {
-  outline: 2px solid #6b4f3a;
+  outline: 2px solid var(--color-accent);
   outline-offset: 4px;
 }
 

@@ -20,8 +20,8 @@ export default function LivingRoomGallery() {
     <CategoryGallery
       id="ruang-keluarga"
       number="03"
-      title=""
-      description="Area berkumpul dengan komposisi furnitur dan detail interior yang terasa menyatu."
+      title="Ruang Keluarga"
+      description="Area TV dan penyimpanan dibuat menyatu dengan ruang keluarga. Detail pemasangan rapi, jadi ruang tetap modern dan nyaman untuk berkumpul."
       photos={photos}
       className="category-gallery--living"
     />

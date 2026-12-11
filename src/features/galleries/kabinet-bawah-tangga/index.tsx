@@ -18,8 +18,8 @@ export default function StairCabinetGallery() {
     <CategoryGallery
       id="kabinet-bawah-tangga"
       number="05"
-      title=""
-      description="Area yang sering tersisa diubah menjadi penyimpanan custom yang rapi dan berguna."
+      title="Kabinet Bawah Tangga"
+      description="Ruang bawah tangga kami ubah jadi penyimpanan yang pas dengan bentuknya. Ukuran dan pembagian kabinet dibicarakan sejak awal agar hasilnya rapi tanpa mengganggu jalan."
       photos={photos}
       className="category-gallery--stair-cabinet"
     />

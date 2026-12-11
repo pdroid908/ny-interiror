@@ -1,6 +1,6 @@
 .category-gallery--kamar {
-  --category-background: #f6f7f5;
-  --category-accent: #806349;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--kamar .gallery-card {

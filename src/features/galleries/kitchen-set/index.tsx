@@ -33,8 +33,8 @@ export default function KitchenSetGallery() {
     <CategoryGallery
       id="kitchen-set"
       number="01"
-      title=""
-      description="Tata ruang, penyimpanan, dan material yang dirancang untuk menemani aktivitas sehari-hari."
+      title="Set Dapur"
+      description="Kitchen set modern kami sesuaikan dengan ukuran dapur dan kebiasaanmu. Tata letaknya dibuat rapi agar memasak lebih nyaman setiap hari."
       photos={photos}
       className="category-gallery--kitchen"
     />

@@ -1,6 +1,6 @@
 .category-gallery--kitchen {
-  --category-background: #fbfcfb;
-  --category-accent: #71543d;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--kitchen .gallery-card {

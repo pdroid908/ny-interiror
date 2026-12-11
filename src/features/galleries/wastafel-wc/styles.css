@@ -1,6 +1,6 @@
 .category-gallery--bathroom {
-  --category-background: #f7f9f8;
-  --category-accent: #6c716a;
+  --category-background: var(--color-background);
+  --category-accent: var(--color-accent-strong);
 }
 
 .category-gallery--bathroom .gallery-card {

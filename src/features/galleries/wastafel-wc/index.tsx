@@ -16,8 +16,8 @@ export default function BathroomGallery() {
     <CategoryGallery
       id="wastafel-wc"
       number="07"
-      title=""
-      description="Detail kamar mandi yang mengutamakan fungsi, kebersihan, dan material yang tepat."
+      title="Wastafel & WC"
+      description="Kabinet wastafel kami sesuaikan dengan ukuran kamar mandi. Perlengkapan harian jadi punya tempat, sementara area tetap praktis dibersihkan."
       photos={photos}
       className="category-gallery--bathroom"
     />

@@ -2,9 +2,11 @@ import { useEffect } from "react";
 import { Mail, MapPin, MessageCircle, Music2, Share2 } from "lucide-react";
 import logo from "../assets/logo.jpg";
 import CloudTransition from "../components/atmosphere/CloudTransition";
-import CloudJourneyScene from "../components/atmosphere/CloudJourneyScene";
 import ScrollCloudScene from "../components/atmosphere/ScrollCloudScene";
 import HeroSection from "../components/hero/HeroSection";
+import FeaturedShowcase from "../components/featured/FeaturedShowcase";
+import FaqSection from "../components/faq/FaqSection";
+import Bg from "../Bg";
 import BackdropTvGallery from "../features/galleries/backdrop-tv";
 import KamarSetGallery from "../features/galleries/kamar-set";
 import KitchenSetGallery from "../features/galleries/kitchen-set";
@@ -52,14 +54,15 @@ export default function Home() {
 
   return (
     <div className="home-page" id="home">
-      <CloudJourneyScene />
+      <Bg />
       <div className="home-page__content">
         <main>
           <HeroSection />
+          <FeaturedShowcase />
           <ScrollCloudScene />
 
           <KitchenSetGallery />
-          <CloudTransition nextTitle="Kamar Set" tone="mist" />
+          <CloudTransition nextTitle="Set Kamar" tone="mist" />
           <KamarSetGallery />
           <CloudTransition nextTitle="Ruang Keluarga" tone="warm" />
           <LivingRoomGallery />
@@ -73,6 +76,7 @@ export default function Home() {
           <BathroomGallery />
           <CloudTransition nextTitle="Momen Pengerjaan" tone="warm" />
           <WorkMomentsGallery />
+          <FaqSection />
         </main>
 
         <footer className="site-footer" data-reveal aria-labelledby="footer-title">
