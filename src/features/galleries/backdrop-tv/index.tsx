@@ -2,13 +2,13 @@ import CategoryGallery from "../../../components/gallery/CategoryGallery";
 import "./styles.css";
 
 const photos = [
-  "260396aa-e98b-407a-93df-c74570bfadc0.webp",
-  "IMG_0259.webp",
-  "IMG_0273.webp",
-  "IMG_0291.webp",
-  "IMG_5635.webp",
-  "c04b66b5-6c2c-4fe4-8caa-e51377b86195.webp",
-  "e595364a-a125-4cbb-8fcc-ae2dd7a0a1f2.webp",
+  "backdrop-tv-panel-putih-bilah-kayu-01.webp",
+  "backdrop-tv-rak-display-berlampu-04.webp",
+  "backdrop-tv-panel-abu-kabinet-05.webp",
+  "backdrop-tv-panel-tv-terpasang-06.webp",
+  "backdrop-tv-panel-bilah-tv-konsol-07.webp",
+  "backdrop-tv-panel-abu-rak-berlampu-02.webp",
+  "backdrop-tv-panel-marmer-bilah-kayu-03.webp",
 ].map((file) => `/backdrop-tv/${file}`);
 
 export default function TvBackdropGallery() {

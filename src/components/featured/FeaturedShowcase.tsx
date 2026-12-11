@@ -13,35 +13,35 @@ const projects = [
     category: "Dapur custom",
     description:
       "Kabinet kayu dan bidang kerja yang luas memberi dapur tampilan hangat dan lapang.",
-    image: "/kitchen-set/33d49001-b0b8-4a9c-a48f-6e6c292b08ae.webp",
+    image: "/kitchen-set/kitchen-set-rak-kayu-kabinet-putih-02.webp",
   },
   {
     title: "Set Kamar",
     category: "Kamar tidur",
     description:
       "Headboard panel kayu dan pencahayaan hangat menyatukan tampilan area istirahat.",
-    image: "/kamarset/1674fed7-d626-42f2-b823-b057057393df.webp",
+    image: "/kamarset/kamar-set-headboard-kayu-dan-meja-rias-02.webp",
   },
   {
     title: "Panel & Rak Display",
     category: "Interior hunian",
     description:
       "Panel bilah kayu dan rak berlampu menjadi aksen hangat pada ruang keluarga.",
-    image: "/livingroom/793e77f5-3c1a-4906-b559-6a2fc3ffa81d.webp",
+    image: "/livingroom/ruang-keluarga-panel-tv-bilah-rak-03.webp",
   },
   {
     title: "Lemari Custom",
     category: "Penyimpanan",
     description:
       "Lemari built-in dengan pintu cermin dan meja rias yang menyatu dalam satu area.",
-    image: "/lemari/21d9fd77-c20e-4275-9af9-f024f3877370.webp",
+    image: "/lemari/lemari-putih-meja-kerja-etalase-kaca-01.webp",
   },
   {
     title: "Kabinet Bawah Tangga",
     category: "Furnitur custom",
     description:
       "Ruang di bawah tangga dimanfaatkan menjadi penyimpanan custom dengan tampilan rapi.",
-    image: "/kabinet-bawahtangga-area/727baed4-a72c-4d61-8939-378bded46ea0.webp",
+    image: "/kabinet-bawahtangga-area/kabinet-bawah-tangga-rak-lampu-hangat-04.webp",
   },
 ] as const;
 

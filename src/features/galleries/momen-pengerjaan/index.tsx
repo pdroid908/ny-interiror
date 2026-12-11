@@ -2,12 +2,12 @@ import CategoryGallery from "../../../components/gallery/CategoryGallery";
 import "./styles.css";
 
 const photos = [
-  "IMG_5235.webp",
-  "IMG_5761.webp",
-  "IMG_5790.webp",
-  "IMG_6881.webp",
-  "IMG_9386.webp",
-  "f2939236-4776-4aaa-a6d0-1934008b1c1a.webp",
+  "proses-kerja-pemasangan-panel-dinding-02.webp",
+  "proses-kerja-pemasangan-meja-kabinet-03.webp",
+  "proses-kerja-finishing-dapur-04.webp",
+  "proses-kerja-pemasangan-panel-kamar-05.webp",
+  "proses-kerja-produksi-kabinet-workshop-06.webp",
+  "proses-kerja-pemasangan-kabinet-dapur-01.webp",
 ].map((file) => `/saat-kerja/${file}`);
 
 export default function WorkMomentsGallery() {

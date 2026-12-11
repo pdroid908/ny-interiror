@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { getGalleryPhotoDetails } from "../../features/galleries/photoDetails";
 import "./CategoryGallery.css";
 
 type CategoryGalleryProps = {
@@ -55,6 +56,12 @@ export default function CategoryGallery({
   className,
 }: CategoryGalleryProps) {
   const railRef = useRef<HTMLDivElement>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
+  const selectedDetails = selectedPhoto
+    ? getGalleryPhotoDetails(selectedPhoto)
+    : null;
+  const displayedTitle = selectedDetails?.title ?? title;
+  const displayedDescription = selectedDetails?.description ?? description;
 
   const scrollRail = (direction: -1 | 1) => {
     const rail = railRef.current;
@@ -77,12 +84,18 @@ export default function CategoryGallery({
     >
       <div className="category-gallery__inner">
         <header className="category-gallery__heading">
-          <div className="category-gallery__title-group">
+          <div
+            className="category-gallery__title-group"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             <p className="category-gallery__eyebrow">
               <span>{number}</span> / PORTOFOLIO
             </p>
-            <h2 id={`${id}-title`}>{title}</h2>
-            <p className="category-gallery__description">{description}</p>
+            <h2 id={`${id}-title`}>{displayedTitle}</h2>
+            <p className="category-gallery__description">
+              {displayedDescription}
+            </p>
           </div>
           <div className="category-gallery__controls">
             <span>{photos.length} foto</span>
@@ -110,24 +123,33 @@ export default function CategoryGallery({
           role="list"
           aria-label={`Galeri ${title}. Geser untuk melihat semua foto.`}
         >
-          {photos.map((photo, index) => (
-            <figure
-              className="gallery-card"
-              key={photo}
-              role="listitem"
-              style={{ transitionDelay: `${(index % 8) * 45}ms` }}
-            >
-              <div className="gallery-card__image-wrap">
-                <GalleryImage
-                  src={photo}
-                  alt={`${title}, foto ${index + 1} dari ${photos.length}`}
-                />
-                <figcaption>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                </figcaption>
-              </div>
-            </figure>
-          ))}
+          {photos.map((photo, index) => {
+            const details = getGalleryPhotoDetails(photo);
+
+            return (
+              <figure
+                className="gallery-card"
+                key={photo}
+                role="listitem"
+                style={{ transitionDelay: `${(index % 8) * 45}ms` }}
+              >
+                <button
+                  className="gallery-card__select"
+                  type="button"
+                  aria-label={`Pilih ${details.title}`}
+                  aria-pressed={selectedPhoto === photo}
+                  onClick={() => setSelectedPhoto(photo)}
+                >
+                  <div className="gallery-card__image-wrap">
+                    <GalleryImage src={photo} alt={details.title} />
+                    <figcaption>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                    </figcaption>
+                  </div>
+                </button>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

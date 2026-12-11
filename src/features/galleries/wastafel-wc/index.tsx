@@ -2,13 +2,13 @@ import CategoryGallery from "../../../components/gallery/CategoryGallery";
 import "./styles.css";
 
 const photos = [
-  "2ba6b154-d474-4bf0-9627-4f6a66b7c5c1.webp",
-  "2d6a812a-ed4a-4cb2-b471-72276c48f738.webp",
-  "IMG_5767.webp",
-  "IMG_5768.webp",
-  "IMG_6875.webp",
-  "edd99ee5-83c8-4de4-b501-2c4372743300.webp",
-  "f31cd29f-ac46-4edd-9fea-eb81b2fc9728.webp",
+  "wastafel-kabinet-kayu-cermin-susun-01.webp",
+  "wastafel-kabinet-mesin-cuci-02.webp",
+  "wastafel-meja-kayu-cermin-bulat-05.webp",
+  "wastafel-kabinet-abu-cermin-bulat-06.webp",
+  "wastafel-kabinet-gantung-panel-abu-07.webp",
+  "wastafel-kabinet-gantung-cermin-bulat-03.webp",
+  "wastafel-meja-basin-bingkai-kayu-04.webp",
 ].map((file) => `/wastafel-wc/${file}`);
 
 export default function BathroomGallery() {

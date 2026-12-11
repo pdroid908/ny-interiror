@@ -4,7 +4,7 @@ import "./HeroSection.css";
 import { whatsappUrl } from "../../config/contact";
 
 const heroImage =
-  "/backdrop-tv/260396aa-e98b-407a-93df-c74570bfadc0.webp";
+  "/backdrop-tv/backdrop-tv-panel-putih-bilah-kayu-01.webp";
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
